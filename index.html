@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<title>ИИ в работу</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Короткое обучение Claude и ChatGPT для работы: запросы, разбор данных, своя страница, нейросеть на ПК. 5 уроков и закрытый чат за 990 ₽.">
+<meta property="og:title" content="ИИ в работу: Claude и ChatGPT без воды">
+<meta property="og:description" content="5 уроков и закрытый чат за 990 ₽. Под ключ для компаний.">
+<meta property="og:image" content="og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Один мир: тёмная графитовая студия, стеклянные пластины, бирюзовый свет снизу, тёплый контровой. Тёмная тема — осознанно единственная. */
+:root{
+  --bg:#0b0d0e; --bg2:#121517; --ink:#eef1ef; --muted:#9aa4a2; --faint:#5f6967;
+  --glass:rgba(255,255,255,.055); --glass-hi:rgba(255,255,255,.14); --edge:rgba(255,255,255,.16);
+  --teal:#5fe0c4; --teal-dim:rgba(95,224,196,.16); --warm:#f2c99a;
+  --font:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--font);overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{margin:0;text-wrap:balance;letter-spacing:-.02em}
+.kicker{font:500 13px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+
+/* HERO */
+.hero{position:relative;min-height:min(100svh,900px);display:flex;align-items:center;overflow:hidden;isolation:isolate}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,rgba(11,13,14,.92) 0%,rgba(11,13,14,.7) 38%,rgba(11,13,14,0) 70%),
+             linear-gradient(0deg,var(--bg) 0%,rgba(11,13,14,0) 30%)}
+.hero .wrap{width:100%;padding-block:96px}
+.hero-copy{max-width:540px;display:grid;gap:22px}
+.hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:800;line-height:1.02}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero p{margin:0;color:#c9d0ce;font-size:clamp(17px,1.6vw,20px);max-width:46ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:16px;padding:15px 22px;border-radius:14px;
+  background:var(--teal);color:#06201a;box-shadow:0 0 0 1px rgba(255,255,255,.2) inset,0 10px 40px -10px rgba(95,224,196,.6);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:var(--glass);color:var(--ink);box-shadow:0 0 0 1px var(--edge) inset;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.btn:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.note{font:400 13px/1.5 var(--mono);color:var(--muted)}
+
+/* Стекло */
+.glass{position:relative;background:linear-gradient(160deg,var(--glass-hi),var(--glass) 40%,rgba(255,255,255,.02));
+  border-radius:22px;box-shadow:0 0 0 1px var(--edge) inset,0 30px 60px -30px rgba(0,0,0,.8);
+  backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(120deg,rgba(255,255,255,.22),transparent 30%),radial-gradient(120% 80% at 50% 120%,var(--teal-dim),transparent 60%);opacity:.6}
+
+section{padding-block:clamp(72px,10vw,128px)}
+.sec-head{display:grid;gap:14px;max-width:640px;margin-bottom:48px}
+.sec-head h2{font-size:clamp(30px,4vw,48px);font-weight:800;line-height:1.08}
+.sec-head p{margin:0;color:var(--muted)}
+
+/* 5 пластин = 5 уроков */
+.slabs{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;perspective:1200px}
+.slab{padding:26px 22px 24px;min-width:0;display:grid;gap:14px;align-content:start;transform-style:preserve-3d}
+.slab .ico{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;
+  background:rgba(95,224,196,.08);box-shadow:0 0 0 1px rgba(95,224,196,.35) inset,0 0 24px -4px rgba(95,224,196,.5)}
+.slab svg{width:28px;height:28px;stroke:var(--teal);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(95,224,196,.7))}
+.slab .n{font:500 12px var(--mono);color:var(--faint);letter-spacing:.1em}
+.slab h3{font-size:21px;font-weight:800}
+.slab p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.slab ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:14.5px;color:#cdd4d2}
+.slab li{padding-left:16px;position:relative}
+.slab li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:2px;background:var(--teal);opacity:.7}
+
+/* Видео-перебивка */
+.reel{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:16/9;max-width:100%;box-shadow:0 0 0 1px var(--edge),0 40px 120px -40px rgba(95,224,196,.35)}
+.reel video,.reel img{width:100%;height:100%;object-fit:cover;display:block}
+.reel .cap{position:absolute;left:24px;bottom:22px;right:24px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.reel .cap span{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:9px 12px;border-radius:10px}
+
+/* Примеры: было → стало */
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.case{padding:24px;display:grid;gap:12px;min-width:0}
+.case .q{font:400 14px/1.55 var(--mono);color:#d9e2df;background:rgba(0,0,0,.35);border-radius:12px;padding:14px 16px;box-shadow:0 0 0 1px rgba(255,255,255,.07) inset}
+.case .q b{color:var(--teal);font-weight:500}
+.case h3{font-size:18px;font-weight:700}
+.case .t{display:flex;gap:10px;align-items:baseline;color:var(--muted);font-size:14.5px}
+.case p.t{margin:0;display:block}
+.case .t s{color:var(--faint)}
+.case .t strong{color:var(--warm);font-weight:700}
+
+/* Формат и цена */
+.grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.steps{padding:30px;display:grid;gap:18px;min-width:0}
+.steps ol{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:16px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start}
+.steps li::before{content:counter(s,decimal-leading-zero);font:500 13px var(--mono);color:var(--teal);padding-top:4px}
+.steps li b{display:block;font-size:17px}
+.steps li span{color:var(--muted);font-size:15px}
+.prices{display:grid;gap:16px;min-width:0}
+.price{padding:26px;display:grid;gap:8px}
+.price .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.price h3{font-size:20px;font-weight:800}
+.price .p{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.price p{margin:0;color:var(--muted);font-size:15px}
+.order{padding:clamp(24px,4vw,40px);display:grid;gap:20px;max-width:720px;margin-inline:auto}
+.order fieldset{border:0;margin:0;padding:0;display:grid;gap:12px;min-width:0}
+.order legend{padding:0;margin-bottom:12px;font-weight:700}
+.opt{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:14px;align-items:start;padding:18px;border-radius:16px;box-shadow:0 0 0 1px var(--edge) inset;cursor:pointer}
+.opt:has(input:checked){box-shadow:0 0 0 2px var(--teal) inset;background:var(--teal-dim)}
+.opt:focus-within{outline:2px solid var(--teal);outline-offset:3px}
+.opt input,.agree input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--teal)}
+.opt b{display:block}.opt small{display:block;color:var(--muted);font-size:14px;line-height:1.5}
+.opt .sum{font-weight:800;font-size:19px;white-space:nowrap}
+.agree{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;font-size:15px;color:var(--muted);cursor:pointer}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:18px}.total b{font-size:30px;letter-spacing:-.02em}
+.order .btn{justify-content:center;border:0;font-family:inherit;cursor:pointer;width:100%}
+.order .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.order .msg{margin:0;padding:16px;border-radius:14px;background:var(--teal-dim);font-size:15px}.order .msg[hidden]{display:none}
+.order .note{margin:0;text-align:center}
+.pick{color:var(--teal);font-weight:700;font-size:15px;justify-self:start}
+.price.hot{box-shadow:0 0 0 1px rgba(95,224,196,.55) inset,0 30px 80px -30px rgba(95,224,196,.45)}
+.tag{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#06201a;background:var(--teal);padding:5px 8px;border-radius:7px}
+
+.honest{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.honest div{padding:22px;border-radius:18px;background:var(--bg2);box-shadow:0 0 0 1px rgba(255,255,255,.06) inset;color:var(--muted);font-size:15px}
+.honest b{display:block;color:var(--ink);font-size:16px;margin-bottom:6px}
+
+.final{text-align:center}
+.final .glass{padding:clamp(36px,6vw,64px) 24px;display:grid;gap:20px;justify-items:center}
+.final h2{font-size:clamp(30px,4.4vw,52px);font-weight:800;max-width:18ch}
+.final p{margin:0;color:var(--muted);max-width:50ch}
+.handle{font:500 15px var(--mono);color:var(--ink);background:rgba(0,0,0,.35);padding:10px 14px;border-radius:10px;user-select:all}
+footer{padding-block:40px 56px;color:var(--faint);font-size:13px;text-align:center}
+
+/* Вылет из глубины */
+.fly{opacity:0;transform:translate3d(0,40px,-160px) rotateX(14deg) scale(.94);filter:blur(10px);
+  transition:opacity .9s cubic-bezier(.2,.7,.1,1),transform 1.1s cubic-bezier(.2,.7,.1,1),filter .9s}
+.fly.in{opacity:1;transform:none;filter:none}
+@media (prefers-reduced-motion:reduce){.fly{opacity:1;transform:none;filter:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:980px){.slabs{grid-template-columns:repeat(2,1fr)}.slabs .slab:last-child{grid-column:1/-1}.grid2{grid-template-columns:1fr}}
+@media (max-width:760px){.slabs{grid-template-columns:1fr}
+  .hero{align-items:flex-end}.hero video,.hero .poster{object-position:78% 40%}
+  .hero::after{background:linear-gradient(0deg,var(--bg) 30%,rgba(11,13,14,.85) 52%,rgba(11,13,14,0) 75%)}}
+
+/* Пролёт камеры на скролле */
+.stage{position:relative;height:620vh}
+.sticky{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
+#cv{position:absolute;inset:0;width:100%;height:100%;z-index:-2;background:#0b0d0e url(poster0.jpg) 70% 50%/cover no-repeat}
+.shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,13,14,.9) 0%,rgba(11,13,14,.6) 36%,rgba(11,13,14,0) 66%),linear-gradient(0deg,var(--bg) 0%,rgba(11,13,14,0) 22%)}
+.layer{position:relative;height:100%}
+.step{position:absolute;inset:0;display:flex;align-items:center;padding-inline:inherit;opacity:0;transform:translateY(30px);will-change:opacity,transform;pointer-events:none}
+.step.on{pointer-events:auto}
+.step.right{justify-content:flex-end}
+.step.right .hero-copy{text-align:right;justify-items:end;padding:30px;border-radius:24px;background:rgba(11,13,14,.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 0 0 1px var(--edge) inset}
+.hero-copy{max-width:560px;display:grid;gap:22px}
+.hero-copy h1{font-size:clamp(40px,6.4vw,76px);font-weight:800;line-height:1.02}
+.hero-copy h1 em{font-style:normal;color:var(--teal)}
+.hero-copy .big{font-size:clamp(32px,4.6vw,58px);font-weight:800;line-height:1.05}
+.hero-copy p{margin:0;color:#c9d0ce;font-size:clamp(17px,1.6vw,20px);max-width:46ch}
+.bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.06)}
+.bar i{display:block;height:100%;width:0;background:var(--teal);box-shadow:0 0 12px var(--teal)}
+@media (max-width:760px){
+  .shade{background:linear-gradient(0deg,var(--bg) 26%,rgba(11,13,14,.85) 50%,rgba(11,13,14,0) 74%)}
+  .step,.step.right{align-items:flex-end;justify-content:flex-start;padding-bottom:56px}
+  .step.right .hero-copy{text-align:left;justify-items:start}
+}
+</style>
+
+<section class="stage" id="top">
+  <div class="sticky">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <div class="shade"></div>
+    <div class="wrap layer">
+      <div class="step" data-in="0" data-out=".3">
+        <div class="hero-copy">
+          <span class="kicker">5 уроков · чат · 990 ₽</span>
+          <h1>Claude и ChatGPT <em>в работу</em>. Без воды.</h1>
+          <p>База, стройка, задачи: как правильно просить, разбирать данные, сделать свою страницу и калькулятор, поставить нейросеть на свой компьютер. Показываем на экране и объясняем по-человечески.</p>
+          <div class="cta-row">
+            <a class="btn" href="#start">Хочу на обучение</a>
+            <a class="btn ghost" href="#lessons">Что внутри</a>
+          </div>
+          <span class="note">Листайте вниз ↓</span>
+        </div>
+      </div>
+      <div class="step" data-in=".4" data-out=".66">
+        <div class="hero-copy">
+          <span class="kicker">5 пластин = 5 уроков</span>
+          <h2 class="big">Запросы. Своя нейросеть. Анализ. Готовая вещь. Проверки.</h2>
+          <p>Каждая пластина — один навык, который вы начнёте применять в тот же день.</p>
+        </div>
+      </div>
+      <div class="step right" data-in=".8" data-out="1.01">
+        <div class="hero-copy">
+          <span class="kicker">Урок 03 · анализ</span>
+          <h2 class="big">Загрузили отчёт — получили выводы.</h2>
+          <p>Влетаем в каждую задачу и разбираем её на экране, шаг за шагом.</p>
+        </div>
+      </div>
+    </div>
+    <div class="bar"><i></i></div>
+  </div>
+</section>
+
+<main>
+<section id="lessons">
+  <div class="wrap">
+    <div class="sec-head fly">
+      <span class="kicker">5 стеклянных пластин = 5 уроков</span>
+      <h2>База, стройка, задачи. Дальше сами</h2>
+      <p>Без «бизнес-империй на нейросетях». Даём фундамент и показываем на экране, как собрать своё: страницу, калькулятор, нейросеть на своём компьютере. Дальше вы строите под свои задачи без нас.</p>
+    </div>
+    <div class="slabs">
+      <article class="slab glass fly">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v10H9l-5 4z"/></svg></div>
+        <span class="n">01 · ЗАПРОСЫ</span>
+        <h3>Как просить</h3>
+        <p>Формула запроса, после которой ответы перестают быть «водой».</p>
+        <ul><li>роль, задача, пример, формат</li><li>как дожимать правками</li><li>готовые шаблоны</li></ul>
+      </article>
+      <article class="slab glass fly">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></div>
+        <span class="n">02 · СВОЯ НЕЙРОСЕТЬ</span>
+        <h3>ИИ у себя на компьютере</h3>
+        <p>Открытая модель на вашем ПК: работает без зарубежных сервисов, данные никуда не уходят.</p>
+        <ul><li>какой компьютер нужен</li><li>установка шаг за шагом</li><li>разбираем текст договора</li></ul>
+      </article>
+      <article class="slab glass fly">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M5 19V13M10 19V9M15 19v-6M20 19V5"/></svg></div>
+        <span class="n">03 · АНАЛИЗ</span>
+        <h3>Разбор данных</h3>
+        <p>Вставили данные, получили таблицу и выводы.</p>
+        <ul><li>расходы на рекламу</li><li>договор и вакансия простыми словами</li><li>что нельзя загружать в ИИ</li></ul>
+      </article>
+      <article class="slab glass fly">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M6 3l12 8-5.5 1.3L15 19l-2.6 1.2-2.5-6.6L6 17z"/></svg></div>
+        <span class="n">04 · ГОТОВАЯ ВЕЩЬ</span>
+        <h3>Собрать своего</h3>
+        <p>Страница-визитка и калькулятор стоимости. Без программирования, вместе с ИИ.</p>
+        <ul><li>визитка мастера с ценами и записью</li><li>калькулятор стоимости</li><li>что проверить перед показом клиенту</li></ul>
+      </article>
+      <article class="slab glass fly">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg></div>
+        <span class="n">05 · ПРОВЕРКИ</span>
+        <h3>Не верить на слово</h3>
+        <p>Как ловить ошибки ИИ до того, как их увидит клиент.</p>
+        <ul><li>проверка фактов и цифр</li><li>проверка своих текстов</li><li>чек-лист перед отправкой</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+
+<section>
+  <div class="wrap">
+    <div class="sec-head fly">
+      <span class="kicker">Как это выглядит на деле</span>
+      <h2>Задачи, которые вы закроете после уроков</h2>
+    </div>
+    <div class="cases">
+      <article class="case glass fly">
+        <h3>Ответ недовольному клиенту</h3>
+        <div class="q"><b>Ты</b> менеджер салона. Клиент пишет: «…». Ответь вежливо, без оправданий, предложи решение. 3 варианта, до 400 знаков.</div>
+        <div class="t"><s>20 минут</s> → <strong>2 минуты</strong></div>
+      </article>
+      <article class="case glass fly">
+        <h3>Разбор отчёта по рекламе</h3>
+        <div class="q"><b>Файл</b> отчёт.xlsx. Найди кампании, где деньги тратятся без заявок. Таблица: кампания, расход, заявки, что сделать.</div>
+        <div class="t"><s>вечер в Excel</s> → <strong>5 минут</strong></div>
+      </article>
+      <article class="case glass fly">
+        <h3>Проверка своего сайта</h3>
+        <div class="q"><b>Агент</b> открой сайт, пройди все страницы, выпиши битые ссылки, опечатки и где нет контактов. Список с адресами.</div>
+        <div class="t"><s>руками час</s> → <strong>ИИ сам</strong></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head fly">
+      <span class="kicker">Кто ведёт</span>
+      <h2>Учит не блогер, а человек, который сам это делает каждый день</h2>
+      <p>Меня зовут Максим. Я делаю проекты с ИИ для себя и для бизнеса: разбираю, где у людей уходит время и деньги, и закрываю это нейросетями, сайтами и ботами. Всё, что в уроках, я сначала сделал руками.</p>
+    </div>
+    <div class="cases">
+      <article class="case glass fly"><span class="kicker">Сайт</span><h3>Сайт детскому саду</h3><p class="t">Собрал с ИИ, с реальными фото и документами, выложил в интернет.</p></article>
+      <article class="case glass fly"><span class="kicker">B2B-сервис</span><h3>Проверка сайтов по 152-ФЗ</h3><p class="t">Лендинг и живой проверяльщик: показывает бизнесу, где сайт нарушает закон о персональных данных.</p></article>
+      <article class="case glass fly"><span class="kicker">Автоматизация</span><h3>Боты для магазинов</h3><p class="t">Автоответы покупателям на площадках и уведомления в Telegram, работают ночью без человека.</p></article>
+      <article class="case glass fly"><span class="kicker">Контент</span><h3>Видео без камеры</h3><p class="t">Рилсы с ИИ-аватарами, мультики и клонированные голоса для клиентов. Видео на этой странице тоже сделано ИИ.</p></article>
+      <article class="case glass fly"><span class="kicker">Реклама</span><h3>Яндекс Директ</h3><p class="t">Настраивал и вёл рекламные кампании, разбирал отчёты с ИИ: где деньги уходят без заявок.</p></article>
+      <article class="case glass fly"><span class="kicker">Помощь людям</span><h3>Подключение ChatGPT под ключ</h3><p class="t">Помогаю зарегистрироваться, настроить и начать пользоваться. Из таких вопросов и вырос этот курс.</p></article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap grid2">
+    <div class="steps glass fly">
+      <span class="kicker">Как проходит</span>
+      <ol>
+        <li><div><b>Смотрите 5 коротких уроков</b><span>Запись экрана: делаем живые задачи и объясняем каждый шаг.</span></div></li>
+        <li><div><b>Повторяете на своих задачах</b><span>Шпаргалка с готовыми запросами всегда под рукой.</span></div></li>
+        <li><div><b>Остаётесь в чате</b><span>Новые разборы и видео выходят там, вопросы задаёте там же.</span></div></li>
+      </ol>
+    </div>
+    <div class="prices">
+      <div class="price glass hot fly">
+        <div class="top"><h3>Уроки + закрытый чат</h3><span class="tag">основной</span></div>
+        <div class="p">990 ₽</div>
+        <p>5 видео-уроков, шпаргалка с запросами и доступ в чат. В чате новые разборы направлений, свежие видео и люди, которые тоже настраивают ИИ под работу.</p>
+        <a class="pick" href="#order" data-pick="kurs">Выбрать и оплатить →</a>
+      </div>
+      <div class="price glass fly">
+        <div class="top"><h3>Настройка под вас</h3><span class="p">2 990 ₽</span></div>
+        <p>Всё из основного и час онлайн: вместе настроим ИИ под вашу работу и разберём ваши задачи.</p>
+        <a class="pick" href="#order" data-pick="setup">Выбрать и оплатить →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="order">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Оформление заказа</span>
+      <h2>Выберите услугу и оплатите</h2>
+    </div>
+    <div class="order glass">
+      <fieldset>
+        <legend>Что берёте</legend>
+        <label class="opt"><input type="radio" name="tarif" value="kurs" data-sum="990" checked><span><b>Уроки + закрытый чат</b><small>5 видеоуроков, шпаргалка с запросами, закрытый чат</small></span><span class="sum">990 ₽</span></label>
+        <label class="opt"><input type="radio" name="tarif" value="setup" data-sum="2990"><span><b>Настройка под вас</b><small>Уроки, чат и час онлайн: настроим ИИ под вашу работу</small></span><span class="sum">2 990 ₽</span></label>
+      </fieldset>
+      <div class="total"><span>К оплате</span><b id="total">990 ₽</b></div>
+      <label class="agree"><input type="checkbox" id="agree"><span>Я прочитал и принимаю условия <a href="/oferta" target="_blank" rel="noopener">оферты</a> и <a href="/oferta#vozvrat" target="_blank" rel="noopener">возврата</a></span></label>
+      <button class="btn" id="pay" type="button" disabled>Оплатить 990 ₽</button>
+      <p class="msg" id="paymsg" role="status" hidden>Онлайн-оплата сейчас подключается, деньги пока не списываются. Напишите в <a href="https://t.me/aivrabotu_bot?start=order" target="_blank" rel="noopener">бота</a>, и мы сообщим, когда оплата заработает.</p>
+      <p class="note">Картой или через СБП, платёжный сервис ЮKassa. Доступ к урокам открывается в Telegram после оплаты, не позднее 24 часов. Чек пришлём.</p>
+    </div>
+  </div>
+</section>
+
+<section id="b2b">
+  <div class="wrap grid2">
+    <div class="steps glass fly">
+      <span class="kicker">Для компаний · под ключ</span>
+      <h2 style="font-size:clamp(26px,3.4vw,40px);font-weight:800;line-height:1.1">Своя нейросеть на ваших компьютерах</h2>
+      <p style="margin:0;color:var(--muted)">Зарубежные ИИ-сервисы могут подорожать или закрыться. Ставим открытую модель на ваш сервер или ПК: она работает внутри компании, и документы клиентов никуда не уходят.</p>
+      <ol>
+        <li><div><b>Разбираем задачи</b><span>Что съедает время: ответы клиентам, документы, таблицы, отчёты.</span></div></li>
+        <li><div><b>Ставим и подключаем</b><span>Приезжаю или подключаюсь удалённо, ставлю модель, загружаю ваши документы, подключаю бота.</span></div></li>
+        <li><div><b>Учим сотрудников</b><span>Шаблоны запросов под вашу работу и поддержка в Telegram.</span></div></li>
+      </ol>
+    </div>
+    <div class="prices">
+      <div class="price glass fly">
+        <div class="top"><h3>Офис до 3 ПК</h3><span class="p">от 14 900 ₽</span></div>
+        <p>Установка, настройка под задачи, обучение, 2 недели поддержки.</p>
+      </div>
+      <div class="price glass fly">
+        <div class="top"><h3>Сервер для компании</h3><span class="p">по задаче</span></div>
+        <p>Своя модель на сервере для всех сотрудников, база знаний из ваших документов, свой бот. Цену назову после разбора.</p>
+      </div>
+      <p class="note fly" style="margin:0">Честно: открытые модели слабее Claude и ChatGPT в сложных задачах, но для рутины хватает. Для них нужен компьютер с хорошей видеокартой, подскажу какой.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head fly"><span class="kicker">Честно</span><h2>Чего здесь нет</h2></div>
+    <div class="honest fly">
+      <div><b>Обхода блокировок</b>Учим работать с ИИ, если доступ у вас уже есть. Как получить доступ — не учим.</div>
+      <div><b>Обещаний заработка</b>ИИ экономит время на рутине. Сколько это даст денег — зависит от вашей работы.</div>
+      <div><b>Воды и теории</b>Ни лекций про «историю нейросетей». Только экран и задачи.</div>
+    </div>
+  </div>
+</section>
+
+<section id="refund">
+  <div class="wrap">
+    <div class="sec-head fly"><span class="kicker">Возврат и доступ</span><h2>Честные условия</h2><p>Чтобы было спокойно и вам, и нам.</p></div>
+    <div class="honest fly">
+      <div><b>Не подошло</b>Не открыли ни одного урока за 3 дня? Вернём 990 ₽ полностью. Напишите в Telegram с того же аккаунта, с которого покупали.</div>
+      <div><b>Уже начали</b>Вернём 198 ₽ за каждый урок, который вы не открывали. Открытые уроки считает личный кабинет. После возврата доступ к урокам и чату закрывается. <a href="/oferta#vozvrat">Условия</a></div>
+      <div><b>Настройка под вас</b>До созвона возвращаем полностью. После созвона работа считается выполненной.</div>
+      <div><b>Доступ личный</b>Уроки открываются на ваш Telegram-аккаунт, пересылка и скачивание выключены, на видео стоит ваш ник. При возврате доступ к урокам и чату закрывается.</div>
+    </div>
+  </div>
+</section>
+
+<section id="start" class="final">
+  <div class="wrap">
+    <div class="glass fly">
+      <span class="kicker">Записаться</span>
+      <h2>Заберите бесплатную шпаргалку</h2>
+      <p>В боте: 12 готовых запросов к Claude и ChatGPT бесплатно и ответы на вопросы. Там же после оплаты открываются уроки.</p>
+      <span class="handle">@aivrabotu_bot</span>
+      <div class="cta-row" style="justify-content:center"><a class="btn" href="https://t.me/aivrabotu_bot?start=site" target="_blank" rel="noopener">Открыть бота</a><a class="btn ghost" href="https://t.me/ekemdmds" target="_blank" rel="noopener">Вопрос лично</a><a class="btn ghost" href="https://t.me/ii_vrabotu_spb" target="_blank" rel="noopener">Канал «ИИ в работу»</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>ИИ в работу · обучение Claude и ChatGPT · <a href="/oferta">Оферта и реквизиты</a> · Telegram <a href="https://t.me/ekemdmds">@ekemdmds</a></footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.fly').forEach((el,i)=>{const sib=[...el.parentElement.children].filter(c=>c.classList.contains('fly'));el.style.transitionDelay=(sib.indexOf(el)*0.09)+'s';io.observe(el)});
+
+(()=>{const q=s=>document.querySelector(s),pay=q('#pay'),ag=q('#agree'),tot=q('#total'),msg=q('#paymsg');
+const upd=()=>{const s=(+q('input[name=tarif]:checked').dataset.sum).toLocaleString('ru-RU')+' ₽';tot.textContent=s;pay.textContent='Оплатить '+s;pay.disabled=!ag.checked;msg.hidden=true};
+document.querySelectorAll('input[name=tarif]').forEach(i=>i.addEventListener('change',upd));ag.addEventListener('change',upd);
+document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{q('input[value='+a.dataset.pick+']').checked=true;upd()}));
+pay.addEventListener('click',async()=>{pay.disabled=true;try{const r=await fetch('https://lk.aivrabotu.ru/api/pay',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({tarif:q('input[name=tarif]:checked').value})});const d=r.ok?await r.json():{};if(d.url){location.href=d.url;return}}catch(e){}upd();msg.hidden=false});upd()})();
+
+(()=>{const N=303,DIR=innerWidth<760?'m/':'f/',cv=document.getElementById('cv'),cx=cv.getContext('2d'),stage=document.querySelector('.stage'),steps=[...document.querySelectorAll('.step')],bar=document.querySelector('.bar i');
+cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';const imgs=new Array(N);let cur=0,tgt=0,dirty=true;
+const src=i=>DIR+String(i+1).padStart(3,'0')+'.webp';
+function load(i){if(imgs[i])return;const im=new Image();im.decoding='async';im.src=src(i);im.onload=()=>{if(Math.round(cur)===i)dirty=true};imgs[i]=im}
+load(0);for(let i=0;i<N;i+=8)load(i);setTimeout(()=>{for(let i=0;i<N;i++)load(i)},300);
+function size(){const d=Math.min(devicePixelRatio||1,2);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;cx.imageSmoothingQuality='high';dirty=true}
+function near(i){for(let k=0;k<N;k++){for(const j of[i-k,i+k]){const im=imgs[j];if(im&&im.complete&&im.naturalWidth)return im}}return null}
+function draw(){const im=near(Math.round(cur));if(!im)return;cv.style.background='#0b0d0e';const W=cv.width,H=cv.height,r=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*r,h=im.naturalHeight*r,fx=W<H?.72:.62;cx.drawImage(im,(W-w)*fx,(H-h)/2,w,h)}
+function prog(){const t=stage.offsetTop,h=stage.offsetHeight-innerHeight;return Math.min(1,Math.max(0,(scrollY-t)/h))}
+function ui(p){bar.style.width=(p*100)+'%';steps.forEach(st=>{const a=+st.dataset.in,b=+st.dataset.out,f=.07;let o=Math.min(1,(p-a)/f,(b-p)/f);if(a===0&&p<f)o=Math.min(1,(b-p)/f);o=Math.max(0,o);st.style.opacity=o;const d=p<a+.05?1:-1;st.style.transform='translate3d(0,'+((1-o)*40*d)+'px,0) scale('+(0.9+0.1*o)+')';st.style.filter='blur('+((1-o)*10)+'px)';st.classList.toggle('on',o>.5)})}
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tick(){const p=prog();tgt=p*(N-1);const nc=still?tgt:cur+(tgt-cur)*.18;if(Math.abs(nc-cur)>.01||dirty){cur=nc;dirty=false;draw()}ui(p);requestAnimationFrame(tick)}
+addEventListener('resize',size);size();tick()})();
+
+</script>
