@@ -83,6 +83,8 @@ section{padding-block:clamp(72px,10vw,128px)}
 
 /* Примеры: было → стало */
 .cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+#inside .cases{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.proba{display:block;width:100%;max-width:960px;aspect-ratio:16/9;border-radius:18px;background:#000}
 .case{padding:24px;display:grid;gap:12px;min-width:0}
 .case .q{font:400 14px/1.55 var(--mono);color:#d9e2df;background:rgba(0,0,0,.35);border-radius:12px;padding:14px 16px;box-shadow:0 0 0 1px rgba(255,255,255,.07) inset}
 .case .q b{color:var(--teal);font-weight:500}
@@ -182,7 +184,7 @@ footer{padding-block:40px 56px;color:var(--faint);font-size:13px;text-align:cent
           <h1>Claude и ChatGPT <em>в работу</em>. Без воды.</h1>
           <p>База, стройка, задачи: как правильно просить, разбирать данные, сделать свою страницу и калькулятор, поставить нейросеть на свой компьютер. Показываем на экране и объясняем по-человечески.</p>
           <div class="cta-row">
-            <a class="btn" href="#start">Хочу на обучение</a>
+            <a class="btn" href="#proba">Посмотреть кусок урока</a>
             <a class="btn ghost" href="#lessons">Что внутри</a>
           </div>
           <span class="note">Листайте вниз ↓</span>
@@ -255,7 +257,38 @@ footer{padding-block:40px 56px;color:var(--faint);font-size:13px;text-align:cent
   </div>
 </section>
 
+<section id="proba">
+  <div class="wrap">
+    <div class="sec-head fly">
+      <span class="kicker">Посмотрите до оплаты</span>
+      <h2>Полторы минуты из первого урока</h2>
+      <p>Один и тот же пост про кофейню: сначала обычный запрос, потом запрос по формуле. Так устроены все уроки.</p>
+    </div>
+    <video class="proba" controls preload="none" playsinline poster="proba.jpg" src="m/urok-proba.mp4"></video>
+  </div>
+</section>
 
+<section id="inside">
+  <div class="wrap">
+    <div class="sec-head fly">
+      <span class="kicker">Что останется у вас</span>
+      <h2>Уроки пройдёте за вечер. Кабинетом будете пользоваться на работе</h2>
+      <p>После оплаты открывается личный кабинет. Работает с телефона и компьютера.</p>
+    </div>
+    <div class="cases">
+      <article class="case glass fly"><h3>39 запросов под рабочие задачи</h3><p class="t">Клиенты, продажи, документы, таблицы, реклама, резюме. Вписываете своё в поля и копируете готовый запрос. У каждого написано, что проверить в ответе.</p></article>
+      <article class="case glass fly"><h3>58 открытых проектов с GitHub</h3><p class="t">12 направлений: ИИ-агенты, звонки, маркетинг, поддержка, продажи, свой стартап. Для каждого: зачем он, сложно ли поставить, можно ли брать в коммерцию и с чего начать.</p></article>
+      <article class="case glass fly"><h3>12 ситуаций, когда ИИ ответил плохо</h3><p class="t">Льёт воду, выдумывает, забыл условие, путает цифры. Находите свою и отправляете готовую фразу.</p></article>
+      <article class="case glass fly"><h3>Конспекты, задания и файлы</h3><p class="t">Текст к каждому уроку, план на 7 дней, готовая страница-визитка и калькулятор: меняете цены на свои.</p></article>
+    </div>
+    <article class="case glass fly" style="margin-top:16px">
+      <h3>Пример из кабинета: клиент пропал после цены</h3>
+      <div class="q">Клиент спросил про <b>[что именно]</b>, я назвал цену <b>[сумма]</b> <b>[сколько дней назад]</b>, ответа нет. Напиши 3 коротких сообщения, чтобы вернуться к разговору: одно с полезной деталью по его задаче, одно с вопросом, одно вежливо закрывает тему. Каждое до 200 знаков. Без «напоминаю о себе», без «актуально ли ещё», без выдуманных скидок и сроков.</div>
+      <p class="t">Что проверить: отправляйте одно сообщение, а не все три подряд.</p>
+    </article>
+    <p style="margin:28px 0 0"><a class="btn" href="#order">Забрать всё за 990 ₽</a></p>
+  </div>
+</section>
 
 <section>
   <div class="wrap">
@@ -307,7 +340,7 @@ footer{padding-block:40px 56px;color:var(--faint);font-size:13px;text-align:cent
       <span class="kicker">Как проходит</span>
       <ol>
         <li><div><b>Смотрите 5 коротких уроков</b><span>Запись экрана: делаем живые задачи и объясняем каждый шаг.</span></div></li>
-        <li><div><b>Повторяете на своих задачах</b><span>Шпаргалка с готовыми запросами всегда под рукой.</span></div></li>
+        <li><div><b>Повторяете на своих задачах</b><span>Берёте готовый запрос в кабинете и вписываете свои данные.</span></div></li>
         <li><div><b>Остаётесь в чате</b><span>Новые разборы и видео выходят там, вопросы задаёте там же.</span></div></li>
       </ol>
     </div>
@@ -315,7 +348,7 @@ footer{padding-block:40px 56px;color:var(--faint);font-size:13px;text-align:cent
       <div class="price glass hot fly">
         <div class="top"><h3>Уроки + закрытый чат</h3><span class="tag">основной</span></div>
         <div class="p">990 ₽</div>
-        <p>5 видео-уроков, шпаргалка с запросами и доступ в чат. В чате новые разборы направлений, свежие видео и люди, которые тоже настраивают ИИ под работу.</p>
+        <p>5 видеоуроков по 5 минут, кабинет с запросами, конспектами и файлами, каталог проектов по 12 направлениям и закрытый чат для вопросов.</p>
         <a class="pick" href="#order" data-pick="kurs">Выбрать и оплатить →</a>
       </div>
       <div class="price glass fly">
@@ -336,7 +369,7 @@ footer{padding-block:40px 56px;color:var(--faint);font-size:13px;text-align:cent
     <div class="order glass">
       <fieldset>
         <legend>Что берёте</legend>
-        <label class="opt"><input type="radio" name="tarif" value="kurs" data-sum="990" checked><span><b>Уроки + закрытый чат</b><small>5 видеоуроков, шпаргалка с запросами, закрытый чат</small></span><span class="sum">990 ₽</span></label>
+        <label class="opt"><input type="radio" name="tarif" value="kurs" data-sum="990" checked><span><b>Уроки + закрытый чат</b><small>5 видеоуроков, 39 запросов, каталог проектов, файлы, закрытый чат</small></span><span class="sum">990 ₽</span></label>
         <label class="opt"><input type="radio" name="tarif" value="setup" data-sum="2990"><span><b>Настройка под вас</b><small>Уроки, чат и час онлайн: настроим ИИ под вашу работу</small></span><span class="sum">2 990 ₽</span></label>
       </fieldset>
       <div class="total"><span>К оплате</span><b id="total">990 ₽</b></div>
