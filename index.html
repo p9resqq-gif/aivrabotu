@@ -171,6 +171,21 @@ footer{padding-block:40px 56px;color:var(--faint);font-size:13px;text-align:cent
   .step,.step.right{align-items:flex-end;justify-content:flex-start;padding-bottom:56px}
   .step.right .hero-copy{text-align:left;justify-items:start}
 }
+
+/* 26.12: строки с линией вместо карточек. Рамка осталась только у формы оплаты */
+main .glass:not(.order){background:none;box-shadow:none;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+main .glass:not(.order)::before{display:none}
+.slabs{grid-template-columns:1fr;gap:0;perspective:none}.slabs .slab:last-child{grid-column:auto}
+.slab{grid-template-columns:44px 1.1fr 1.5fr 1.2fr;gap:24px;padding:26px 0;border-top:1px solid var(--edge)}
+.slab .n{font-size:15px;color:var(--teal);padding-top:5px;letter-spacing:0}.slab ul{margin:2px 0 0}
+.cases{gap:0 40px}.case,.price{padding:22px 0;border-top:1px solid var(--edge);align-content:start}.price.hot{border-top-color:var(--teal)}
+.steps{padding:0 0 24px;align-content:start}.h{font-size:clamp(26px,3.4vw,40px);font-weight:800}.grid2{gap:40px}
+.honest{gap:0 40px}.honest div{padding:20px 0;border-radius:0;background:none;box-shadow:none;border-top:1px solid var(--edge)}
+.final{text-align:left}.final .glass{padding:0;justify-items:start}.final .cta-row{justify-content:flex-start!important}
+section{padding-block:clamp(48px,7vw,88px)}.sec-head{margin-bottom:32px}
+.order{margin-inline:0}.final h2{line-height:1.1}
+.fly{transform:translateY(16px);filter:none}
+@media (max-width:760px){.slab{grid-template-columns:32px 1fr;gap:8px 8px}.slab p,.slab ul{grid-column:2}}
 </style>
 
 <section class="stage" id="top">
@@ -182,7 +197,7 @@ footer{padding-block:40px 56px;color:var(--faint);font-size:13px;text-align:cent
         <div class="hero-copy">
           <span class="kicker">5 уроков · чат · 990 ₽</span>
           <h1>Claude и ChatGPT <em>в работу</em>. Без воды.</h1>
-          <p>База, стройка, задачи: как правильно просить, разбирать данные, сделать свою страницу и калькулятор, поставить нейросеть на свой компьютер. Показываем на экране и объясняем по-человечески.</p>
+          <p>Как просить, чтобы ответ пригодился. Как разобрать отчёт и договор, сделать свою страницу и калькулятор, поставить нейросеть на свой компьютер.</p>
           <div class="cta-row">
             <a class="btn" href="#proba">Посмотреть кусок урока</a>
             <a class="btn ghost" href="#lessons">Что внутри</a>
@@ -192,16 +207,16 @@ footer{padding-block:40px 56px;color:var(--faint);font-size:13px;text-align:cent
       </div>
       <div class="step" data-in=".4" data-out=".66">
         <div class="hero-copy">
-          <span class="kicker">5 пластин = 5 уроков</span>
+          <span class="kicker">5 уроков</span>
           <h2 class="big">Запросы. Своя нейросеть. Анализ. Готовая вещь. Проверки.</h2>
-          <p>Каждая пластина — один навык, который вы начнёте применять в тот же день.</p>
+          <p>В каждом уроке одно задание. Результат можно проверить самому.</p>
         </div>
       </div>
       <div class="step right" data-in=".8" data-out="1.01">
         <div class="hero-copy">
           <span class="kicker">Урок 03 · анализ</span>
-          <h2 class="big">Загрузили отчёт — получили выводы.</h2>
-          <p>Влетаем в каждую задачу и разбираем её на экране, шаг за шагом.</p>
+          <h2 class="big">Вставили таблицу, получили выводы.</h2>
+          <p>И проверили цифры на калькуляторе, прежде чем им верить.</p>
         </div>
       </div>
     </div>
@@ -213,42 +228,37 @@ footer{padding-block:40px 56px;color:var(--faint);font-size:13px;text-align:cent
 <section id="lessons">
   <div class="wrap">
     <div class="sec-head fly">
-      <span class="kicker">5 стеклянных пластин = 5 уроков</span>
-      <h2>База, стройка, задачи. Дальше сами</h2>
-      <p>Без «бизнес-империй на нейросетях». Даём фундамент и показываем на экране, как собрать своё: страницу, калькулятор, нейросеть на своём компьютере. Дальше вы строите под свои задачи без нас.</p>
+      
+      <h2>Пять уроков по 5-6 минут</h2>
+      <p>В каждом уроке показываем задачу на экране, потом вы делаете такую же на своих данных. В видео Claude и ChatGPT, но запросы можно отправлять в любой чат с ИИ, который у вас работает, например GigaChat или Алису. Ответы будут отличаться.</p>
     </div>
     <div class="slabs">
       <article class="slab glass fly">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v10H9l-5 4z"/></svg></div>
-        <span class="n">01 · ЗАПРОСЫ</span>
+        <span class="n">01</span>
         <h3>Как просить</h3>
-        <p>Формула запроса, после которой ответы перестают быть «водой».</p>
+        <p>Формула запроса, после которой в ответе есть ваши цифры и нет общих слов.</p>
         <ul><li>роль, задача, пример, формат</li><li>как дожимать правками</li><li>готовые шаблоны</li></ul>
       </article>
       <article class="slab glass fly">
-        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></div>
-        <span class="n">02 · СВОЯ НЕЙРОСЕТЬ</span>
+        <span class="n">02</span>
         <h3>ИИ у себя на компьютере</h3>
-        <p>Открытая модель на вашем ПК: работает без зарубежных сервисов, данные никуда не уходят.</p>
-        <ul><li>какой компьютер нужен</li><li>установка шаг за шагом</li><li>разбираем текст договора</li></ul>
+        <p>Открытая модель на вашем ПК. Нужно от 8 ГБ памяти, удобно с 16 ГБ. Слабый компьютер: урок можно пропустить.</p>
+        <ul><li>работает без интернета</li><li>установка шаг за шагом</li><li>разбираем текст договора</li></ul>
       </article>
       <article class="slab glass fly">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M5 19V13M10 19V9M15 19v-6M20 19V5"/></svg></div>
-        <span class="n">03 · АНАЛИЗ</span>
+        <span class="n">03</span>
         <h3>Разбор данных</h3>
         <p>Вставили данные, получили таблицу и выводы.</p>
         <ul><li>расходы на рекламу</li><li>договор и вакансия простыми словами</li><li>что нельзя загружать в ИИ</li></ul>
       </article>
       <article class="slab glass fly">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M6 3l12 8-5.5 1.3L15 19l-2.6 1.2-2.5-6.6L6 17z"/></svg></div>
-        <span class="n">04 · ГОТОВАЯ ВЕЩЬ</span>
-        <h3>Собрать своего</h3>
-        <p>Страница-визитка и калькулятор стоимости. Без программирования, вместе с ИИ.</p>
-        <ul><li>визитка мастера с ценами и записью</li><li>калькулятор стоимости</li><li>что проверить перед показом клиенту</li></ul>
+        <span class="n">04</span>
+        <h3>Сделать готовую вещь</h3>
+        <p>Страница и калькулятор, которые открываются в браузере. Код пишет ИИ, вы говорите, что исправить.</p>
+        <ul><li>страница мастера с ценами и записью</li><li>калькулятор стоимости</li><li>что проверить перед показом клиенту</li></ul>
       </article>
       <article class="slab glass fly">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg></div>
-        <span class="n">05 · ПРОВЕРКИ</span>
+        <span class="n">05</span>
         <h3>Не верить на слово</h3>
         <p>Как ловить ошибки ИИ до того, как их увидит клиент.</p>
         <ul><li>проверка фактов и цифр</li><li>проверка своих текстов</li><li>чек-лист перед отправкой</li></ul>
@@ -260,9 +270,9 @@ footer{padding-block:40px 56px;color:var(--faint);font-size:13px;text-align:cent
 <section id="proba">
   <div class="wrap">
     <div class="sec-head fly">
-      <span class="kicker">Посмотрите до оплаты</span>
+      
       <h2>Полторы минуты из первого урока</h2>
-      <p>Один и тот же пост про кофейню: сначала обычный запрос, потом запрос по формуле. Так устроены все уроки.</p>
+      <p>Один и тот же пост про кофейню: сначала обычный запрос, потом запрос по формуле. </p>
     </div>
     <video class="proba" controls preload="none" playsinline poster="proba.jpg" src="m/urok-proba.mp4"></video>
   </div>
@@ -271,46 +281,44 @@ footer{padding-block:40px 56px;color:var(--faint);font-size:13px;text-align:cent
 <section id="inside">
   <div class="wrap">
     <div class="sec-head fly">
-      <span class="kicker">Что останется у вас</span>
-      <h2>Уроки пройдёте за вечер. Кабинетом будете пользоваться на работе</h2>
-      <p>После оплаты открывается личный кабинет. Работает с телефона и компьютера.</p>
+      
+      <h2>Что в личном кабинете</h2>
+      <p>Открывается после оплаты, на телефоне и компьютере.</p>
     </div>
     <div class="cases">
-      <article class="case glass fly"><h3>39 запросов под рабочие задачи</h3><p class="t">Клиенты, продажи, документы, таблицы, реклама, резюме. Вписываете своё в поля и копируете готовый запрос. У каждого написано, что проверить в ответе.</p></article>
+      <article class="case glass fly"><h3>43 запроса под рабочие задачи</h3><p class="t">Клиенты, продажи, документы, таблицы, реклама, резюме. Вписываете своё в поля и копируете готовый запрос. У каждого написано, что проверить в ответе.</p></article>
+      <article class="case glass fly"><h3>4 готовые программы</h3><p class="t">Бот отвечает клиентам по вашему прайсу, помощник записывает на время, ещё две разбирают звонки и отзывы. Работают на вашем компьютере, нужен Python и модель из урока 2. Инструкция внутри.</p></article>
       <article class="case glass fly"><h3>58 открытых проектов с GitHub</h3><p class="t">12 направлений: ИИ-агенты, звонки, маркетинг, поддержка, продажи, свой стартап. Для каждого: зачем он, сложно ли поставить, можно ли брать в коммерцию и с чего начать.</p></article>
       <article class="case glass fly"><h3>12 ситуаций, когда ИИ ответил плохо</h3><p class="t">Льёт воду, выдумывает, забыл условие, путает цифры. Находите свою и отправляете готовую фразу.</p></article>
-      <article class="case glass fly"><h3>Конспекты, задания и файлы</h3><p class="t">Текст к каждому уроку, план на 7 дней, готовая страница-визитка и калькулятор: меняете цены на свои.</p></article>
+      <article class="case glass fly"><h3>Задания и файлы</h3><p class="t">К каждому уроку задание, как понять, что получилось, и что делать, если не вышло. Готовая страница и калькулятор, чтобы вписать свои цены.</p></article>
     </div>
     <article class="case glass fly" style="margin-top:16px">
       <h3>Пример из кабинета: клиент пропал после цены</h3>
       <div class="q">Клиент спросил про <b>[что именно]</b>, я назвал цену <b>[сумма]</b> <b>[сколько дней назад]</b>, ответа нет. Напиши 3 коротких сообщения, чтобы вернуться к разговору: одно с полезной деталью по его задаче, одно с вопросом, одно вежливо закрывает тему. Каждое до 200 знаков. Без «напоминаю о себе», без «актуально ли ещё», без выдуманных скидок и сроков.</div>
       <p class="t">Что проверить: отправляйте одно сообщение, а не все три подряд.</p>
     </article>
-    <p style="margin:28px 0 0"><a class="btn" href="#order">Забрать всё за 990 ₽</a></p>
+    <p style="margin:28px 0 0"><a class="btn" href="#order">Перейти к оплате, 990 ₽</a></p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
     <div class="sec-head fly">
-      <span class="kicker">Как это выглядит на деле</span>
-      <h2>Задачи, которые вы закроете после уроков</h2>
+      
+      <h2>Что вы сможете отправить в ИИ после уроков</h2>
     </div>
     <div class="cases">
       <article class="case glass fly">
         <h3>Ответ недовольному клиенту</h3>
         <div class="q"><b>Ты</b> менеджер салона. Клиент пишет: «…». Ответь вежливо, без оправданий, предложи решение. 3 варианта, до 400 знаков.</div>
-        <div class="t"><s>20 минут</s> → <strong>2 минуты</strong></div>
       </article>
       <article class="case glass fly">
         <h3>Разбор отчёта по рекламе</h3>
-        <div class="q"><b>Файл</b> отчёт.xlsx. Найди кампании, где деньги тратятся без заявок. Таблица: кампания, расход, заявки, что сделать.</div>
-        <div class="t"><s>вечер в Excel</s> → <strong>5 минут</strong></div>
+        <div class="q"><b>Вот таблица</b> расходов и заявок: […]. Посчитай цену заявки по каждому каналу и покажи расчёт. Где деньги уходят без заявок?</div>
       </article>
       <article class="case glass fly">
-        <h3>Проверка своего сайта</h3>
-        <div class="q"><b>Агент</b> открой сайт, пройди все страницы, выпиши битые ссылки, опечатки и где нет контактов. Список с адресами.</div>
-        <div class="t"><s>руками час</s> → <strong>ИИ сам</strong></div>
+        <h3>Калькулятор для своих услуг</h3>
+        <div class="q"><b>Сделай</b> калькулятор стоимости: [услуги и цены]. Клиент выбирает услугу и количество, видит сумму. Одним HTML-файлом, удобно с телефона.</div>
       </article>
     </div>
   </div>
@@ -319,17 +327,17 @@ footer{padding-block:40px 56px;color:var(--faint);font-size:13px;text-align:cent
 <section id="about">
   <div class="wrap">
     <div class="sec-head fly">
-      <span class="kicker">Кто ведёт</span>
-      <h2>Учит не блогер, а человек, который сам это делает каждый день</h2>
-      <p>Меня зовут Максим. Я делаю проекты с ИИ для себя и для бизнеса: разбираю, где у людей уходит время и деньги, и закрываю это нейросетями, сайтами и ботами. Всё, что в уроках, я сначала сделал руками.</p>
+      
+      <h2>Меня зовут Максим</h2>
+      <p>Делаю с ИИ сайты, ботов и видео для себя и для заказчиков. Озвучка в уроках сделана синтезатором речи.</p>
     </div>
     <div class="cases">
-      <article class="case glass fly"><span class="kicker">Сайт</span><h3>Сайт детскому саду</h3><p class="t">Собрал с ИИ, с реальными фото и документами, выложил в интернет.</p></article>
-      <article class="case glass fly"><span class="kicker">B2B-сервис</span><h3>Проверка сайтов по 152-ФЗ</h3><p class="t">Лендинг и живой проверяльщик: показывает бизнесу, где сайт нарушает закон о персональных данных.</p></article>
-      <article class="case glass fly"><span class="kicker">Автоматизация</span><h3>Боты для магазинов</h3><p class="t">Автоответы покупателям на площадках и уведомления в Telegram, работают ночью без человека.</p></article>
-      <article class="case glass fly"><span class="kicker">Контент</span><h3>Видео без камеры</h3><p class="t">Рилсы с ИИ-аватарами, мультики и клонированные голоса для клиентов. Видео на этой странице тоже сделано ИИ.</p></article>
-      <article class="case glass fly"><span class="kicker">Реклама</span><h3>Яндекс Директ</h3><p class="t">Настраивал и вёл рекламные кампании, разбирал отчёты с ИИ: где деньги уходят без заявок.</p></article>
-      <article class="case glass fly"><span class="kicker">Помощь людям</span><h3>Подключение ChatGPT под ключ</h3><p class="t">Помогаю зарегистрироваться, настроить и начать пользоваться. Из таких вопросов и вырос этот курс.</p></article>
+      <article class="case glass fly"><h3>Сайт детскому саду</h3><p class="t">Собрал с ИИ, с реальными фото и документами, выложил в интернет.</p></article>
+      <article class="case glass fly"><h3>Проверка сайтов по 152-ФЗ</h3><p class="t">Лендинг и живой проверяльщик: показывает бизнесу, где сайт нарушает закон о персональных данных.</p></article>
+      <article class="case glass fly"><h3>Боты для магазинов</h3><p class="t">Автоответы покупателям на площадках и уведомления в Telegram, работают ночью без человека.</p></article>
+      <article class="case glass fly"><h3>Видео без камеры</h3><p class="t">Рилсы с ИИ-аватарами, мультики и клонированные голоса для клиентов. Видео на этой странице тоже сделано ИИ.</p></article>
+      <article class="case glass fly"><h3>Яндекс Директ</h3><p class="t">Настраивал и вёл рекламные кампании, разбирал отчёты с ИИ: где деньги уходят без заявок.</p></article>
+      <article class="case glass fly"><h3>Настройка ChatGPT</h3><p class="t">Помогаю настроить под работу и начать пользоваться. Из таких вопросов вырос этот курс.</p></article>
     </div>
   </div>
 </section>
@@ -337,18 +345,18 @@ footer{padding-block:40px 56px;color:var(--faint);font-size:13px;text-align:cent
 <section>
   <div class="wrap grid2">
     <div class="steps glass fly">
-      <span class="kicker">Как проходит</span>
+      <h2 class="h">Как проходит</h2>
       <ol>
-        <li><div><b>Смотрите 5 коротких уроков</b><span>Запись экрана: делаем живые задачи и объясняем каждый шаг.</span></div></li>
+        <li><div><b>Смотрите 5 коротких уроков</b><span>Запись экрана с объяснением и короткие слайды.</span></div></li>
         <li><div><b>Повторяете на своих задачах</b><span>Берёте готовый запрос в кабинете и вписываете свои данные.</span></div></li>
-        <li><div><b>Остаётесь в чате</b><span>Новые разборы и видео выходят там, вопросы задаёте там же.</span></div></li>
+        <li><div><b>Спрашиваете в чате</b><span>Присылаете задание или скриншот, если что-то не вышло.</span></div></li>
       </ol>
     </div>
     <div class="prices">
       <div class="price glass hot fly">
-        <div class="top"><h3>Уроки + закрытый чат</h3><span class="tag">основной</span></div>
+        <div class="top"><h3>Уроки + закрытый чат</h3></div>
         <div class="p">990 ₽</div>
-        <p>5 видеоуроков по 5 минут, кабинет с запросами, конспектами и файлами, каталог проектов по 12 направлениям и закрытый чат для вопросов.</p>
+        <p>5 видеоуроков по 5-6 минут, кабинет с запросами, программами и файлами, закрытый чат для вопросов.</p>
         <a class="pick" href="#order" data-pick="kurs">Выбрать и оплатить →</a>
       </div>
       <div class="price glass fly">
@@ -363,13 +371,13 @@ footer{padding-block:40px 56px;color:var(--faint);font-size:13px;text-align:cent
 <section id="order">
   <div class="wrap">
     <div class="sec-head">
-      <span class="kicker">Оформление заказа</span>
+      
       <h2>Выберите услугу и оплатите</h2>
     </div>
     <div class="order glass">
       <fieldset>
         <legend>Что берёте</legend>
-        <label class="opt"><input type="radio" name="tarif" value="kurs" data-sum="990" checked><span><b>Уроки + закрытый чат</b><small>5 видеоуроков, 39 запросов, каталог проектов, файлы, закрытый чат</small></span><span class="sum">990 ₽</span></label>
+        <label class="opt"><input type="radio" name="tarif" value="kurs" data-sum="990" checked><span><b>Уроки + закрытый чат</b><small>5 видеоуроков, 43 запроса, 4 готовые программы, каталог проектов, закрытый чат</small></span><span class="sum">990 ₽</span></label>
         <label class="opt"><input type="radio" name="tarif" value="setup" data-sum="2990"><span><b>Настройка под вас</b><small>Уроки, чат и час онлайн: настроим ИИ под вашу работу</small></span><span class="sum">2 990 ₽</span></label>
       </fieldset>
       <div class="total"><span>К оплате</span><b id="total">990 ₽</b></div>
@@ -384,7 +392,7 @@ footer{padding-block:40px 56px;color:var(--faint);font-size:13px;text-align:cent
 <section id="b2b">
   <div class="wrap grid2">
     <div class="steps glass fly">
-      <span class="kicker">Для компаний · под ключ</span>
+      <span class="t">Для компаний</span>
       <h2 style="font-size:clamp(26px,3.4vw,40px);font-weight:800;line-height:1.1">Своя нейросеть на ваших компьютерах</h2>
       <p style="margin:0;color:var(--muted)">Зарубежные ИИ-сервисы могут подорожать или закрыться. Ставим открытую модель на ваш сервер или ПК: она работает внутри компании, и документы клиентов никуда не уходят.</p>
       <ol>
@@ -409,23 +417,23 @@ footer{padding-block:40px 56px;color:var(--faint);font-size:13px;text-align:cent
 
 <section>
   <div class="wrap">
-    <div class="sec-head fly"><span class="kicker">Честно</span><h2>Чего здесь нет</h2></div>
+    <div class="sec-head fly"><h2>Чего здесь нет</h2></div>
     <div class="honest fly">
-      <div><b>Обхода блокировок</b>Учим работать с ИИ, если доступ у вас уже есть. Как получить доступ — не учим.</div>
-      <div><b>Обещаний заработка</b>ИИ экономит время на рутине. Сколько это даст денег — зависит от вашей работы.</div>
-      <div><b>Воды и теории</b>Ни лекций про «историю нейросетей». Только экран и задачи.</div>
+      <div><b>Обхода блокировок</b>Учим работать с ИИ, если доступ у вас уже есть. Как получить доступ, не учим.</div>
+      <div><b>Обещаний заработка</b>ИИ экономит время на рутине. Сколько это даст денег, зависит от вашей работы.</div>
+      <div><b>Лекций</b>Истории нейросетей нет. Есть примеры, ошибки и задания.</div>
     </div>
   </div>
 </section>
 
 <section id="refund">
   <div class="wrap">
-    <div class="sec-head fly"><span class="kicker">Возврат и доступ</span><h2>Честные условия</h2><p>Чтобы было спокойно и вам, и нам.</p></div>
+    <div class="sec-head fly"><h2>Как вернуть деньги</h2></div>
     <div class="honest fly">
       <div><b>Не подошло</b>Не открыли ни одного урока за 3 дня? Вернём 990 ₽ полностью. Напишите в Telegram с того же аккаунта, с которого покупали.</div>
       <div><b>Уже начали</b>Вернём 198 ₽ за каждый урок, который вы не открывали. Открытые уроки считает личный кабинет. После возврата доступ к урокам и чату закрывается. <a href="/oferta#vozvrat">Условия</a></div>
-      <div><b>Настройка под вас</b>До созвона возвращаем полностью. После созвона работа считается выполненной.</div>
-      <div><b>Доступ личный</b>Уроки открываются на ваш Telegram-аккаунт, пересылка и скачивание выключены, на видео стоит ваш ник. При возврате доступ к урокам и чату закрывается.</div>
+      <div><b>Настройка под вас</b>До начала работ вернём всё. После начала вернём оплату за вычетом того, что уже сделано.</div>
+      <div><b>Доступ личный</b>Уроки открываются на ваш Telegram-аккаунт, пересылка и сохранение в Telegram выключены.</div>
     </div>
   </div>
 </section>
@@ -433,7 +441,7 @@ footer{padding-block:40px 56px;color:var(--faint);font-size:13px;text-align:cent
 <section id="start" class="final">
   <div class="wrap">
     <div class="glass fly">
-      <span class="kicker">Записаться</span>
+      
       <h2>Заберите бесплатную шпаргалку</h2>
       <p>В боте: 12 готовых запросов к Claude и ChatGPT бесплатно и ответы на вопросы. Там же после оплаты открываются уроки.</p>
       <span class="handle">@aivrabotu_bot</span>
